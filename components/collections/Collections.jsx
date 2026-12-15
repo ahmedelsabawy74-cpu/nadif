@@ -90,4 +90,4 @@ function Collections() {
   );
 }
 
-export default Collecti
+export default Collections;
