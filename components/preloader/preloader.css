@@ -1,0 +1,420 @@
+
+/* =========================
+   NADIF PRELOADER
+========================= */
+
+.nadif-preloader {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  background: #063b38;
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  z-index: 999999;
+
+  transition:
+    transform 1s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 1s ease;
+}
+
+/* خروج الشاشة لأسفل */
+.nadif-preloader.preloader-exit {
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* خلفية ضوئية */
+.nadif-preloader::before {
+  content: "";
+
+  position: absolute;
+  width: 600px;
+  height: 600px;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    circle,
+    rgba(23, 103, 106, 0.35) 0%,
+    rgba(6, 59, 56, 0) 70%
+  );
+
+  pointer-events: none;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.preloader-main {
+  position: relative;
+  z-index: 2;
+
+  width: min(340px, 85%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =========================
+   NADIF LOGO
+========================= */
+
+.nadif-loader-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 45px;
+
+  animation: nadifLogoReveal 1s ease both;
+}
+
+.loader-brand {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -2px;
+
+  color: #fff;
+}
+
+/* قطرة المياه */
+.loader-symbol {
+  position: relative;
+
+  width: 34px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-drop {
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+
+  background: #f8c75e;
+
+  border-radius: 50% 50% 50% 0;
+
+  transform: rotate(-45deg);
+
+  animation: dropFloat 2s ease-in-out infinite;
+}
+
+/* لمعة القطرة */
+.loader-drop-shine {
+  position: absolute;
+
+  width: 5px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.7);
+
+  top: 12px;
+  left: 12px;
+
+  transform: rotate(35deg);
+}
+
+/* =========================
+   CLEANING ANIMATION
+========================= */
+
+.cleaning-loader {
+  position: relative;
+
+  width: 110px;
+  height: 110px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 35px;
+}
+
+/* الدوائر */
+.loader-orbit {
+  position: absolute;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+}
+
+/* الدائرة الأولى */
+.orbit-one {
+  border: 1px solid rgba(248, 199, 94, 0.2);
+
+  border-top-color: #f8c75e;
+  border-right-color: #f8c75e;
+
+  animation: orbitRotate 2s linear infinite;
+}
+
+/* الدائرة الثانية */
+.orbit-two {
+  width: 75%;
+  height: 75%;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-bottom-color: #fff;
+
+  animation: orbitRotate 3s linear infinite reverse;
+}
+
+/* مركز الدائرة */
+.loader-center {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+
+  background: rgba(248, 199, 94, 0.1);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 0 25px rgba(248, 199, 94, 0.08);
+}
+
+/* القطرة الداخلية */
+.loader-center-drop {
+  width: 15px;
+  height: 15px;
+
+  background: #f8c75e;
+
+  border-radius: 50% 50% 50% 0;
+
+  transform: rotate(-45deg);
+
+  animation: centerDropPulse 1.5s ease-in-out infinite;
+}
+
+/* =========================
+   CAPTION
+========================= */
+
+.loader-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  margin-bottom: 35px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  letter-spacing: 3px;
+
+  color: #fff;
+
+  animation: captionReveal 1s ease both;
+}
+
+.loader-caption span:last-child {
+  color: #f8c75e;
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.nadif-progress {
+  width: 100%;
+}
+
+.nadif-progress-track {
+  width: 100%;
+  height: 2px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  overflow: hidden;
+}
+
+.nadif-progress-fill {
+  height: 100%;
+
+  background: #f8c75e;
+
+  box-shadow: 0 0 12px rgba(248, 199, 94, 0.6);
+
+  transition: width 0.08s linear;
+}
+
+.nadif-progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 12px;
+
+  font-size: 9px;
+  letter-spacing: 1.5px;
+
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.nadif-progress-info span:last-child {
+  color: #f8c75e;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.nadif-loader-footer {
+  position: absolute;
+
+  bottom: 30px;
+  left: 5%;
+  right: 5%;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 9px;
+  letter-spacing: 2px;
+
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes orbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes centerDropPulse {
+  0%,
+  100% {
+    transform: rotate(-45deg) scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: rotate(-45deg) scale(0.75);
+    opacity: 0.6;
+  }
+}
+
+@keyframes dropFloat {
+  0%,
+  100% {
+    transform: rotate(-45deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-45deg) translateY(-4px);
+  }
+}
+
+@keyframes nadifLogoReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes captionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .loader-brand {
+    font-size: 36px;
+  }
+
+  .cleaning-loader {
+    width: 95px;
+    height: 95px;
+  }
+
+  .loader-caption {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .nadif-progress-info {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .nadif-loader-footer {
+    bottom: 20px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .nadif-preloader,
+  .nadif-progress-fill {
+    transition: none;
+  }
+
+  .loader-orbit,
+  .loader-center-drop,
+  .loader-drop {
+    animation: none;
+  }
+}

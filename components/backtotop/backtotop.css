@@ -1,0 +1,175 @@
+
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--bg-section, #111);
+  color: var(--main-color, #c9a96e);
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+  z-index: 999;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(25px) scale(0.8);
+
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+/* ظهور الزر */
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateY(0) scale(1);
+}
+
+/* دائرة البروجريس */
+.back-to-top .progress-ring {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+/* الدائرة الخلفية */
+.back-to-top .progress-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-width: 4;
+}
+
+/* دائرة التقدم */
+.back-to-top .progress-value {
+  fill: none;
+
+  stroke: var(--main-color, #c9a96e);
+  stroke-width: 4;
+
+  stroke-linecap: round;
+
+  stroke-dasharray: 276.46;
+  stroke-dashoffset: var(--progress-offset, 276.46);
+
+  transition: stroke-dashoffset 0.15s linear;
+
+  filter: drop-shadow(
+    0 0 4px var(--main-color, #c9a96e)
+  );
+}
+
+/* السهم */
+.back-to-top .arrow {
+  position: relative;
+  z-index: 2;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.back-to-top .arrow i {
+  font-size: 16px;
+
+  animation: arrowFloat 1.8s ease-in-out infinite;
+}
+
+/* Hover */
+.back-to-top:hover {
+  background: var(--bg-section, #111);
+
+  box-shadow:
+    0 0 15px rgba(201, 169, 110, 0.25),
+    0 0 35px rgba(201, 169, 110, 0.12);
+}
+
+.back-to-top:hover .arrow {
+  background: var(--main-color, #c9a96e);
+  color: #111;
+
+  transform: scale(1.08);
+}
+
+.back-to-top:hover .arrow i {
+  animation: none;
+  transform: translateY(-3px);
+}
+
+/* حركة السهم */
+@keyframes arrowFloat {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* الموبايل */
+@media (max-width: 768px) {
+  .back-to-top {
+    width: 50px;
+    height: 50px;
+
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .back-to-top .arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .back-to-top .arrow i {
+    font-size: 14px;
+  }
+}
+
+/* احترام إعداد تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top .progress-value,
+  .back-to-top .arrow {
+    transition: none;
+  }
+
+  .back-to-top .arrow i {
+    animation: none;
+  }
+}

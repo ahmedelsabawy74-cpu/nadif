@@ -1,0 +1,116 @@
+
+/* الدائرة الخارجية */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 40px;
+  height: 40px;
+
+  pointer-events: none;
+  z-index: 99999;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translate3d(-100px, -100px, 0);
+
+  will-change: transform;
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+/* إظهار الكيرسر */
+.custom-cursor.cursor-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* شكل الدائرة */
+.cursor-circle {
+  width: 100%;
+  height: 100%;
+
+  border: 1px solid var(--main-color, #c9a96e);
+  border-radius: 50%;
+
+  background: rgba(201, 169, 110, 0.08);
+
+  transform: translate(-50%, -50%);
+
+  transition:
+    width 0.3s ease,
+    height 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* النقطة الداخلية */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--main-color, #c9a96e);
+
+  pointer-events: none;
+  z-index: 100000;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translate3d(-100px, -100px, 0);
+
+  margin-left: -3px;
+  margin-top: -3px;
+
+  will-change: transform;
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+/* إظهار النقطة */
+.custom-cursor-dot.cursor-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Hover على اللينكات والأزرار */
+.custom-cursor.cursor-hover .cursor-circle {
+  width: 60px;
+  height: 60px;
+
+  background: rgba(201, 169, 110, 0.15);
+
+  border-color: var(--main-color, #c9a96e);
+}
+
+/* إخفاء الكيرسر الأصلي على الكمبيوتر */
+@media (hover: hover) and (pointer: fine) {
+  body,
+  body a,
+  body button,
+  body input,
+  body textarea,
+  body select {
+    cursor: none !important;
+  }
+}
+
+/* إلغاء الكيرسر المخصص على الموبايل */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor,
+  .custom-cursor-dot {
+    display: none;
+  }
+}

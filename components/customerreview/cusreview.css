@@ -1,0 +1,234 @@
+
+.customer {
+    padding: 100px 0;
+    background-color: var(--white-color);
+}
+
+/* Section title */
+.customer .title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.customer .title p {
+    color: var(--main-color);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.customer .title h2 {
+    color: var(--dark-color);
+    font-size: 38px;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.customer .title h3 {
+    color: var(--dark-color);
+    font-family: var(--italic);
+    font-style: italic;
+    font-size: 42px;
+    font-weight: 400;
+    margin: 5px 0 0;
+    line-height: 1.2;
+}
+
+/* Reviews grid */
+.customer .reviews {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Review card */
+.customer .reviews .review {
+    background-color: #f5f9f6;
+    border: 1px solid transparent;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 176px;
+    transition: 0.3s ease;
+}
+
+/* Middle card border */
+.customer .reviews .review:nth-child(2) {
+    border-color: #d4e2dc;
+    background-color: var(--white-color);
+}
+
+/* Review text */
+.customer .reviews .review > p {
+    color: var(--dark-color);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 25px;
+}
+
+/* Customer info */
+.customer .reviews .review .info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Avatar and customer details */
+.customer .reviews .review .info .text {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    align-items: center;
+}
+
+/* Initials circle */
+.customer .reviews .review .info .text span {
+    grid-row: 1 / 3;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--yellow-color);
+    color: var(--nav-dark-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Customer name */
+.customer .reviews .review .info .text h3 {
+    color: var(--nav-dark-color);
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Customer category */
+.customer .reviews .review .info .text p {
+    color: var(--nav-dark-color);
+    font-size: 12px;
+    margin: 3px 0 0;
+}
+
+/* Quote icon */
+.customer .reviews .review .info i {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 22px;
+    height: 18px;
+}
+
+.customer .reviews .review .info i::before {
+    content: "\201C";
+    position: absolute;
+    top: -15px;
+    left: 0;
+    color: #176765;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* =========================
+   Laptop
+========================= */
+@media (max-width: 1200px) {
+    .customer .reviews {
+        gap: 15px;
+    }
+
+    .customer .reviews .review {
+        padding: 20px 16px;
+    }
+
+    .customer .reviews .review > p {
+        font-size: 14px;
+    }
+}
+
+/* =========================
+   Tablet
+========================= */
+@media (max-width: 992px) {
+    .customer {
+        padding: 75px 0;
+    }
+
+    .customer .reviews {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .customer .title h2 {
+        font-size: 34px;
+    }
+
+    .customer .title h3 {
+        font-size: 38px;
+    }
+}
+
+/* =========================
+   Mobile
+========================= */
+@media (max-width: 576px) {
+    .customer {
+        padding: 80px 0;
+    }
+
+    .customer .title {
+        margin-bottom: 30px;
+    }
+
+    .customer .title p {
+        font-size: 11px;
+    }
+
+    .customer .title h2 {
+        font-size: 28px;
+    }
+
+    .customer .title h3 {
+        font-size: 32px;
+    }
+
+    .customer .reviews {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .customer .reviews .review {
+        padding: 20px;
+        min-height: 160px;
+    }
+
+    .customer .reviews .review > p {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+    .customer .title h2 {
+        font-size: 25px;
+    }
+
+    .customer .title h3 {
+        font-size: 29px;
+    }
+
+    .customer .reviews .review {
+        padding: 16px;
+    }
+}

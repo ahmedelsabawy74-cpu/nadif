@@ -1,0 +1,137 @@
+.arrivals {
+    margin-top: 100px;
+}
+.arrivals .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.arrivals .top .text h2{
+    color: var(--dark-color);
+    font-weight: bold;
+    font-size: 50px;
+}
+
+.arrivals .top .text h3{
+    font-family: var(--italic);
+    font-style: italic;
+    color: var(--dark-color);
+    font-size: 35px;
+}
+
+.arrivals .top .btn{
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 10px 22px;
+  border-radius: 999px;
+  color: var(--nav-dark-color);
+  background: var(--yellow-color);
+  text-decoration: none;
+  font-weight: 700;
+  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  letter-spacing: 0.5px;
+  transition:0.3s;
+  text-transform: uppercase;
+}
+
+.arrivals .cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-top: 40px;
+}
+
+
+.arrivals .cards .card {
+    cursor: pointer;
+}
+
+.arrivals .cards .card .image{
+    background-color: var(--bg-section);
+    padding: 60px 15px;
+    height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+.arrivals .cards .card .image img{
+    width: 220px;
+}
+.arrivals .cards .card .info{
+    margin-top: 5px;
+}
+
+.arrivals .cards .card .info span{
+    color: var(--para-color);
+}
+.arrivals .cards .card .info p{
+    color: var(--dark-color);
+    font-size: 21px;
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* Medium Screens */
+@media (max-width: 1024px) {
+  .arrivals .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Small Screens */
+@media (max-width: 480px) {
+  .arrivals .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width:768px) {
+    .arrivals .top{
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    .arrivals .top .text h2{
+        font-size: 40px;
+    }
+    .arrivals .top .text h3{
+        font-size: 28px;
+    }
+    .arrivals .cards .card {
+        margin-bottom: 30px;
+    }
+    .arrivals .cards .card .image{
+        height: 250px;
+    }
+    .arrivals .cards .card .image img{
+        width: 150px;
+    }
+    .arrivals .cards .card .info p{
+        font-size: 14px;
+    }
+    .arrivals .cards .card .info span{
+        font-size: 12px;
+    }
+}
