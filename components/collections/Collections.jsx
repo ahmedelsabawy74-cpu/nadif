@@ -1,15 +1,16 @@
+
+import { ArrowUpRight } from 'lucide-react';
 import './collection.css';
 
 function Collections() {
   return (
-    <section className="collection" id='shop'>
+    <section className="collection" id="shop">
       <div className="container" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
         <h2>
           Shop by <span>Collection</span>
         </h2>
 
         <div className="items">
-          {/* Large featured card */}
           <div className="box">
             <img
               src="/images/collection-surface-cleaners.jpg"
@@ -22,13 +23,13 @@ function Collections() {
                 <span>Sprays and wipes</span>
               </div>
 
-              <span className="arrow-icon one">↗</span>
+              <span className="arrow-icon one">
+                <ArrowUpRight size={22} strokeWidth={1.8} />
+              </span>
             </div>
           </div>
 
-          {/* Three smaller cards */}
           <div className="three-cards">
-            {/* Laundry Care */}
             <div className="card">
               <img
                 src="/images/collection-laundry-care.jpg"
@@ -41,11 +42,12 @@ function Collections() {
                   <span>Detergents and boosters</span>
                 </div>
 
-                <span className="arrow-icon">↗</span>
+                <span className="arrow-icon">
+                  <ArrowUpRight size={22} strokeWidth={1.8} />
+                </span>
               </div>
             </div>
 
-            {/* Cleaning Tools */}
             <div className="card-two">
               <img
                 src="/images/collection-cleaning-tools.jpg"
@@ -58,11 +60,12 @@ function Collections() {
                   <span>Brushes and cloths</span>
                 </div>
 
-                <span className="arrow-icon">↗</span>
+                <span className="arrow-icon">
+                  <ArrowUpRight size={22} strokeWidth={1.8} />
+                </span>
               </div>
             </div>
 
-            {/* Kitchen and Bathroom */}
             <div className="card-two three">
               <img
                 src="/images/collection-kitchen-bathroom.jpg"
@@ -75,7 +78,9 @@ function Collections() {
                   <span>Sink, tile, and stovetop care</span>
                 </div>
 
-                <span className="arrow-icon">↗</span>
+                <span className="arrow-icon">
+                  <ArrowUpRight size={22} strokeWidth={1.8} />
+                </span>
               </div>
             </div>
           </div>
@@ -85,4 +90,4 @@ function Collections() {
   );
 }
 
-export default Collections;
+export default Collecti
